@@ -1,0 +1,112 @@
+{
+ "Petrópolis": {
+  "mista": {
+   "cli": 59,
+   "at": 161,
+   "fat": 23081.39
+  },
+  "so_sab_com_hist": {
+   "cli": 11,
+   "at": 29,
+   "fat": 2105.77
+  },
+  "so_sab_sem_hist": {
+   "cli": 3,
+   "at": 9,
+   "fat": 317.88
+  },
+  "nova": {
+   "cli": 28,
+   "at": 44,
+   "fat": 9754.58
+  }
+ },
+ "Lagoa Nova": {
+  "mista": {
+   "cli": 91,
+   "at": 333,
+   "fat": 32264.03
+  },
+  "so_sab_com_hist": {
+   "cli": 8,
+   "at": 14,
+   "fat": 633.01
+  },
+  "so_sab_sem_hist": {
+   "cli": 5,
+   "at": 6,
+   "fat": 218.6
+  },
+  "nova": {
+   "cli": 51,
+   "at": 100,
+   "fat": 6124.46
+  }
+ },
+ "Capim Macio": {
+  "mista": {
+   "cli": 67,
+   "at": 266,
+   "fat": 29532.4
+  },
+  "so_sab_com_hist": {
+   "cli": 4,
+   "at": 11,
+   "fat": 679.97
+  },
+  "so_sab_sem_hist": {
+   "cli": 3,
+   "at": 17,
+   "fat": 521.7
+  },
+  "nova": {
+   "cli": 59,
+   "at": 114,
+   "fat": 17596.23
+  }
+ },
+ "Norte Shopping": {
+  "mista": {
+   "cli": 64,
+   "at": 143,
+   "fat": 7340.76
+  },
+  "so_sab_com_hist": {
+   "cli": 13,
+   "at": 25,
+   "fat": 993.59
+  },
+  "so_sab_sem_hist": {
+   "cli": 13,
+   "at": 20,
+   "fat": 692.12
+  },
+  "nova": {
+   "cli": 61,
+   "at": 97,
+   "fat": 2255.76
+  }
+ },
+ "TOTAL": {
+  "mista": {
+   "cli": 273,
+   "at": 903,
+   "fat": 92218.58
+  },
+  "so_sab_com_hist": {
+   "cli": 35,
+   "at": 79,
+   "fat": 4412.34
+  },
+  "so_sab_sem_hist": {
+   "cli": 24,
+   "at": 52,
+   "fat": 1750.3
+  },
+  "nova": {
+   "cli": 198,
+   "at": 355,
+   "fat": 35731.03
+  }
+ }
+}

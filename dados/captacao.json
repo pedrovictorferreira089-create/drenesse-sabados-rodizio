@@ -1,0 +1,104 @@
+{
+ "Petrópolis": {
+  "so_sab": {
+   "planos": 1,
+   "valor": 1800.0
+  },
+  "na_unidade": {
+   "planos": 4,
+   "valor": 11300.0
+  },
+  "util": {
+   "planos": 3,
+   "valor": 9500.0
+  }
+ },
+ "TOTAL": {
+  "so_sab": {
+   "planos": 4,
+   "valor": 6700.0
+  },
+  "na_unidade": {
+   "planos": 37,
+   "valor": 87443.64
+  },
+  "util": {
+   "planos": 26,
+   "valor": 66368.64
+  },
+  "sem_sessao": {
+   "planos": 9,
+   "valor": 16975.0
+  },
+  "a_distancia": {
+   "planos": 2,
+   "valor": 2600.0
+  }
+ },
+ "Lagoa Nova": {
+  "util": {
+   "planos": 9,
+   "valor": 29600.0
+  },
+  "na_unidade": {
+   "planos": 14,
+   "valor": 40825.0
+  },
+  "so_sab": {
+   "planos": 1,
+   "valor": 600.0
+  },
+  "sem_sessao": {
+   "planos": 5,
+   "valor": 12625.0
+  },
+  "a_distancia": {
+   "planos": 1,
+   "valor": 2000.0
+  }
+ },
+ "Capim Macio": {
+  "util": {
+   "planos": 11,
+   "valor": 23580.64
+  },
+  "na_unidade": {
+   "planos": 14,
+   "valor": 29830.64
+  },
+  "sem_sessao": {
+   "planos": 2,
+   "valor": 2550.0
+  },
+  "so_sab": {
+   "planos": 1,
+   "valor": 3700.0
+  }
+ },
+ "Norte Shopping": {
+  "util": {
+   "planos": 3,
+   "valor": 3688.0
+  },
+  "na_unidade": {
+   "planos": 5,
+   "valor": 5488.0
+  },
+  "so_sab": {
+   "planos": 1,
+   "valor": 600.0
+  },
+  "sem_sessao": {
+   "planos": 2,
+   "valor": 1800.0
+  },
+  "a_distancia": {
+   "planos": 1,
+   "valor": 600.0
+  }
+ },
+ "sessoes_depois": {
+  "util": 143,
+  "sab": 66
+ }
+}

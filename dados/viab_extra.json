@@ -1,0 +1,86 @@
+{
+ "Petrópolis": {
+  "sab_nova": {
+   "qtd": 4,
+   "valor": 11300.0
+  },
+  "sab_cliente": {
+   "qtd": 4,
+   "valor": 8555.03
+  },
+  "util_nova": {
+   "qtd": 53,
+   "valor": 117744.8
+  },
+  "util_cliente": {
+   "qtd": 107,
+   "valor": 198132.16
+  },
+  "novas_sab": 21,
+  "novas_util": 166
+ },
+ "Lagoa Nova": {
+  "sab_nova": {
+   "qtd": 15,
+   "valor": 42825.0
+  },
+  "sab_cliente": {
+   "qtd": 11,
+   "valor": 21100.0
+  },
+  "util_nova": {
+   "qtd": 103,
+   "valor": 265360.0
+  },
+  "util_cliente": {
+   "qtd": 181,
+   "valor": 420047.21
+  },
+  "novas_sab": 35,
+  "novas_util": 276
+ },
+ "Capim Macio": {
+  "sab_nova": {
+   "qtd": 14,
+   "valor": 29830.64
+  },
+  "sab_cliente": {
+   "qtd": 21,
+   "valor": 27913.56
+  },
+  "util_nova": {
+   "qtd": 92,
+   "valor": 201172.57
+  },
+  "util_cliente": {
+   "qtd": 196,
+   "valor": 320512.23
+  },
+  "novas_sab": 32,
+  "novas_util": 247
+ },
+ "Norte Shopping": {
+  "sab_nova": {
+   "qtd": 6,
+   "valor": 6088.0
+  },
+  "sab_cliente": {
+   "qtd": 9,
+   "valor": 9119.0
+  },
+  "util_nova": {
+   "qtd": 64,
+   "valor": 117692.34
+  },
+  "util_cliente": {
+   "qtd": 105,
+   "valor": 173219.97
+  },
+  "novas_sab": 45,
+  "novas_util": 255
+ },
+ "norte_faixas": {
+  "até 14h": 204,
+  "14h em diante": 81
+ }
+}
