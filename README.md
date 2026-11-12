@@ -44,6 +44,7 @@ Na v2 (margem estimada de 71%) eram +R$ 369, +R$ 342 e −R$ 962.
 5. Seção "Premissas" do relatório: decidir se a nota sobre o estudo anterior (+R$ 612) continua.
 6. Dados pedidos e ainda não recebidos: folhas de ponto de agosto e setembro, ponto do outro CNPJ, recepção de Lagoa Nova. Impostos (13%) e insumos/cartão reais **foram recebidos em 12/11**.
 7. Taxa do Pix: a aba Pix das maquininhas não veio; o cálculo considera Pix sem taxa.
+8. Supervisoras comerciais: não aparecem na agenda do Belle; confirmar quem trabalha aos sábados. Regra: a unidade nunca fica sem supervisora no sábado (só alternam onde há duas ou mais).
 
 ## Como o estudo evoluiu (resumo)
 

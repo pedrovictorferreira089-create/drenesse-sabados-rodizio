@@ -171,6 +171,15 @@ Período analisado: os **13 sábados de 04/07 a 26/09/2026**, com dados do Belle
     - Capim Macio e Petrópolis a partir de 09/01/2027.
   - Na agenda nova, 77% das clientes marcadas já vêm em dia útil (eram 83%). O texto passou de "Quase todas essas clientes já vêm na semana" para "A maioria dessas clientes já vem na semana".
   - Arquivos: PDF do relatório e a planilha `Custos_Reais_Margem_Drenesse.xlsx` (margem, maquininhas, insumos e o comparativo antes × agora).
+- **Pedido (12/11):** "Confira realmente na agenda do Belle se a quantidade de esteticistas e supervisoras nos sábados estão corretas. Pegue os últimos 8 sábados para comparar."
+  - Conferência feita de 19/09 a 07/11. Em 03/10 todos os agendamentos foram desmarcados, então o dia ficou fora.
+  - **Por sábado, em média:** Petrópolis 4,7 esteticistas + 1,1 sênior; Lagoa Nova 9,7 + 1,0; Capim Macio 7,9 + 1,4; Norte 6,9 + 1,0. Total de 33,7 pessoas, contra 33,6 na base de jul–set.
+  - Os cargos vieram da planilha "CLASSIFICAÇÃO POR UNIDADE E FUNÇÃO" (aba CLASSIFICAÇÃO) e da "Gerenciamento Colaboradores RH" (aba Férias).
+  - As supervisoras comerciais não aparecem na agenda do Belle.
+- **Regra definida pelo usuário:** "As supervisoras (sênior e comercial) entram no rodízio, mas a clínica não pode ficar sem elas aos sábados [...] se for só uma não faz, pois tem que ter supervisora aos sábados."
+  - Com a regra, ficam cerca de 18,6 pessoas por sábado no rodízio, em vez de 16,8.
+  - O resultado estimado muda menos de R$ 15 por mês (cerca de +R$ 426 em vez de +R$ 435). Os números do relatório foram mantidos.
+  - O texto "Montar as turmas A e B" passou a trazer a regra, e as premissas ganharam a nota da conferência.
 
 ---
 

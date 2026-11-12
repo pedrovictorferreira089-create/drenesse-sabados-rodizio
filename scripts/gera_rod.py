@@ -323,7 +323,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
 <section class="sec" id="implantar" aria-labelledby="h-imp">
   <div class="sec-h"><h2 id="h-imp">Como implantar</h2></div>
   <ol class="todo">
-    <li><b>Montar as turmas A e B</b><span>Metade das esteticistas de cada unidade em cada turma, equilibradas por nível e por vendas. As sêniores fecham 1 em cada 3 planos vendidos no sábado; onde só há uma (Petrópolis e Norte Shopping), a outra turma fica com a esteticista que mais vende.</span></li>
+    <li><b>Montar as turmas A e B</b><span>Metade das esteticistas de cada unidade em cada turma, equilibradas por nível e por vendas. A unidade não fica sem supervisora (sênior ou comercial) no sábado: onde só uma trabalha aos sábados, ela não entra no rodízio; onde há duas ou mais, elas se alternam, uma em cada turma. As sêniores fecham 1 em cada 3 planos vendidos no sábado.</span></li>
     <li><b>Fazer o acordo de compensação</b><span>Na semana sem sábado, as 4 horas vão para os dias úteis, nos horários mais cheios, com no máximo 10 horas por dia. Acordo escrito, validado com a contabilidade. Estagiárias: no máximo 6 horas por dia e 30 por semana.</span></li>
     <li><b>Abrir no Belle só a agenda da turma do dia</b><span>Assim o sábado fica com metade dos horários, e os novos agendamentos já vão para a semana.</span></li>
     <li><b>Remarcar com critério</b><span>Primeiro as clientes que já vêm na semana. Ficam no sábado as avaliações, as clientes novas e quem só pode no sábado. Quem faz sessão toda semana no sábado pode manter a esteticista: um sábado sim, outro não, e a outra sessão num dia útil.</span></li>
@@ -350,6 +350,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
       taxa de cartão de {pct(CRT * 100, 1)}, porque cerca de 8 em cada 10 reais entram no cartão, quase tudo parcelado em 7 a 12 vezes, e a taxa efetiva das maquininhas foi de {pct(CR["TOTAL"]["taxa_maquininha"] * 100, 1)} em agosto e setembro;
       e insumos de {pct(CR["TOTAL"]["insumos"] * 100, 1)}, medidos nas transferências do estoque e nas compras de insumo dos últimos 12 meses, sem os produtos de revenda.
       A versão anterior usava 71%, com insumos de 10% e impostos e taxas de 12% estimados.</li>
+    <li><b>Equipe conferida no Belle em 12/11</b>: nos últimos sete sábados com atendimento (19/09 a 07/11; em 03/10 todos os agendamentos foram desmarcados), atenderam em média 29,2 esteticistas e 4,5 sêniores por sábado nas quatro unidades, 33,7 pessoas no total, contra 33,6 na base do estudo. Quase sempre há uma só sênior por unidade no sábado. Com ela fora do rodízio, ficam cerca de 2 pessoas a mais no sábado (18,6 em vez de 16,8) e o resultado muda menos de R$ 15 por mês.</li>
     <li><b>Atendimentos que mudam de dia</b>: os que não cabem nos minutos de metade das esteticistas, pela agenda média do sábado.</li>
     <li><b>Clientes que deixam de vir</b>: {pct(TX["otimista"]["mista"] * 100)}, {pct(TX["central"]["mista"] * 100)} e {pct(TX["pessimista"]["mista"] * 100)} das remarcadas (otimista, central e pessimista), a mesma taxa usada para as clientes que também vêm na semana.</li>
     <li><b>Agenda dos próximos sábados</b>: consultada no Belle em {dm(AG["consulta"])}. Cliente "que já vem na semana" é a que teve atendimento em dia útil desde 01/06.</li>
