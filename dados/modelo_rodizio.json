@@ -1,0 +1,55 @@
+{
+ "nota": "Parâmetros do modelo dos sábados (viab_modelo.json, que tem dados pessoais e fica fora do repositório) usados pelo relatório do rodízio. custo_sab: custo de um sábado hoje em R$ (pessoal, hora extra, VT e consumo); tk_util: ticket do dia útil; ticket: ticket do sábado; ocup_agenda: % da agenda do sábado ocupada; MARG_BASE: margem com que o rodizio.json foi calculado.",
+ "unidades": {
+  "Petrópolis": {
+   "custo_sab": 626,
+   "tk_util": 82.71,
+   "ticket": 145.1,
+   "ocup_agenda": 94.3
+  },
+  "Lagoa Nova": {
+   "custo_sab": 952,
+   "tk_util": 80.55,
+   "ticket": 86.62,
+   "ocup_agenda": 92.99
+  },
+  "Capim Macio": {
+   "custo_sab": 808,
+   "tk_util": 89.5,
+   "ticket": 118.46,
+   "ocup_agenda": 105.08
+  },
+  "Norte Shopping": {
+   "custo_sab": 823,
+   "tk_util": 69.09,
+   "ticket": 39.59,
+   "ocup_agenda": 73.57
+  }
+ },
+ "premissas": {
+  "F": 4.333333333333333,
+  "MARG_BASE": 0.71,
+  "TAXAS": {
+   "otimista": {
+    "mista": 0.05
+   },
+   "central": {
+    "mista": 0.15
+   },
+   "pessimista": {
+    "mista": 0.3
+   }
+  },
+  "REPOE": {
+   "otimista": 1.0,
+   "central": 0.8,
+   "pessimista": 0.5
+  },
+  "PONTAS": {
+   "Petrópolis": true,
+   "Lagoa Nova": true,
+   "Capim Macio": true,
+   "Norte Shopping": false
+  }
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "consulta": "2026-11-12",
+ "unidades": {
+  "Petrópolis": [
+   {
+    "sab": "2026-11-14",
+    "ag": 25,
+    "cli": 18,
+    "min": 1545,
+    "prof": 7,
+    "exc": 0.47417475728155345,
+    "remarcar": 12,
+    "cli_remarcar": 9,
+    "tipo": {
+     "semana": 15,
+     "so_sab": 1,
+     "nova": 2
+    }
+   },
+   {
+    "sab": "2026-11-21",
+    "ag": 12,
+    "cli": 9,
+    "min": 750,
+    "prof": 4,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 8,
+     "nova": 1
+    }
+   },
+   {
+    "sab": "2026-11-28",
+    "ag": 28,
+    "cli": 14,
+    "min": 1440,
+    "prof": 7,
+    "exc": 0.4358333333333333,
+    "remarcar": 12,
+    "cli_remarcar": 6,
+    "tipo": {
+     "semana": 11,
+     "nova": 3
+    }
+   },
+   {
+    "sab": "2026-12-05",
+    "ag": 11,
+    "cli": 10,
+    "min": 630,
+    "prof": 4,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 9,
+     "nova": 1
+    }
+   },
+   {
+    "sab": "2026-12-12",
+    "ag": 14,
+    "cli": 10,
+    "min": 1000,
+    "prof": 6,
+    "exc": 0.1876,
+    "remarcar": 3,
+    "cli_remarcar": 2,
+    "tipo": {
+     "semana": 10
+    }
+   },
+   {
+    "sab": "2026-12-19",
+    "ag": 13,
+    "cli": 10,
+    "min": 750,
+    "prof": 5,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 10
+    }
+   },
+   {
+    "sab": "2026-12-26",
+    "ag": 13,
+    "cli": 8,
+    "min": 720,
+    "prof": 5,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 8
+    }
+   },
+   {
+    "sab": "2027-01-02",
+    "ag": 7,
+    "cli": 6,
+    "min": 420,
+    "prof": 3,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 6
+    }
+   }
+  ],
+  "Lagoa Nova": [
+   {
+    "sab": "2026-11-14",
+    "ag": 67,
+    "cli": 54,
+    "min": 4040,
+    "prof": 16,
+    "exc": 0.6708910891089109,
+    "remarcar": 45,
+    "cli_remarcar": 36,
+    "tipo": {
+     "nova": 9,
+     "semana": 43,
+     "so_sab": 2
+    }
+   },
+   {
+    "sab": "2026-11-21",
+    "ag": 30,
+    "cli": 23,
+    "min": 1830,
+    "prof": 13,
+    "exc": 0.27344262295081967,
+    "remarcar": 8,
+    "cli_remarcar": 6,
+    "tipo": {
+     "semana": 20,
+     "nova": 3
+    }
+   },
+   {
+    "sab": "2026-11-28",
+    "ag": 31,
+    "cli": 25,
+    "min": 2385,
+    "prof": 11,
+    "exc": 0.4425157232704403,
+    "remarcar": 14,
+    "cli_remarcar": 11,
+    "tipo": {
+     "semana": 21,
+     "nova": 4
+    }
+   },
+   {
+    "sab": "2026-12-05",
+    "ag": 33,
+    "cli": 24,
+    "min": 2345,
+    "prof": 13,
+    "exc": 0.43300639658848616,
+    "remarcar": 14,
+    "cli_remarcar": 10,
+    "tipo": {
+     "semana": 20,
+     "nova": 4
+    }
+   },
+   {
+    "sab": "2026-12-12",
+    "ag": 23,
+    "cli": 18,
+    "min": 1660,
+    "prof": 10,
+    "exc": 0.1990361445783133,
+    "remarcar": 5,
+    "cli_remarcar": 4,
+    "tipo": {
+     "semana": 15,
+     "nova": 3
+    }
+   },
+   {
+    "sab": "2026-12-19",
+    "ag": 23,
+    "cli": 18,
+    "min": 1560,
+    "prof": 10,
+    "exc": 0.1476923076923078,
+    "remarcar": 3,
+    "cli_remarcar": 3,
+    "tipo": {
+     "semana": 15,
+     "nova": 3
+    }
+   },
+   {
+    "sab": "2026-12-26",
+    "ag": 21,
+    "cli": 16,
+    "min": 1260,
+    "prof": 9,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 14,
+     "nova": 2
+    }
+   },
+   {
+    "sab": "2027-01-02",
+    "ag": 21,
+    "cli": 16,
+    "min": 1220,
+    "prof": 9,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 13,
+     "nova": 3
+    }
+   }
+  ],
+  "Capim Macio": [
+   {
+    "sab": "2026-11-14",
+    "ag": 39,
+    "cli": 29,
+    "min": 2600,
+    "prof": 10,
+    "exc": 0.6132307692307692,
+    "remarcar": 24,
+    "cli_remarcar": 18,
+    "tipo": {
+     "semana": 22,
+     "so_sab": 2,
+     "nova": 5
+    }
+   },
+   {
+    "sab": "2026-11-21",
+    "ag": 0,
+    "cli": 0,
+    "min": 0,
+    "remarcar": 0,
+    "tipo": {}
+   },
+   {
+    "sab": "2026-11-28",
+    "ag": 39,
+    "cli": 31,
+    "min": 2550,
+    "prof": 11,
+    "exc": 0.6056470588235294,
+    "remarcar": 24,
+    "cli_remarcar": 19,
+    "tipo": {
+     "semana": 25,
+     "nova": 3,
+     "so_sab": 3
+    }
+   },
+   {
+    "sab": "2026-12-05",
+    "ag": 27,
+    "cli": 24,
+    "min": 2080,
+    "prof": 9,
+    "exc": 0.5165384615384614,
+    "remarcar": 14,
+    "cli_remarcar": 12,
+    "tipo": {
+     "semana": 18,
+     "so_sab": 3,
+     "nova": 3
+    }
+   },
+   {
+    "sab": "2026-12-12",
+    "ag": 23,
+    "cli": 21,
+    "min": 1980,
+    "prof": 10,
+    "exc": 0.49212121212121207,
+    "remarcar": 11,
+    "cli_remarcar": 10,
+    "tipo": {
+     "semana": 17,
+     "so_sab": 3,
+     "nova": 1
+    }
+   },
+   {
+    "sab": "2026-12-19",
+    "ag": 22,
+    "cli": 20,
+    "min": 1410,
+    "prof": 9,
+    "exc": 0.2868085106382978,
+    "remarcar": 6,
+    "cli_remarcar": 6,
+    "tipo": {
+     "semana": 17,
+     "so_sab": 3
+    }
+   },
+   {
+    "sab": "2026-12-26",
+    "ag": 11,
+    "cli": 11,
+    "min": 660,
+    "prof": 6,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 9,
+     "so_sab": 2
+    }
+   },
+   {
+    "sab": "2027-01-02",
+    "ag": 5,
+    "cli": 5,
+    "min": 360,
+    "prof": 5,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 4,
+     "so_sab": 1
+    }
+   }
+  ],
+  "Norte Shopping": [
+   {
+    "sab": "2026-11-14",
+    "ag": 31,
+    "cli": 26,
+    "min": 1560,
+    "prof": 7,
+    "exc": 0.4323076923076923,
+    "remarcar": 13,
+    "cli_remarcar": 11,
+    "tipo": {
+     "semana": 17,
+     "nova": 6,
+     "so_sab": 3
+    }
+   },
+   {
+    "sab": "2026-11-21",
+    "ag": 0,
+    "cli": 0,
+    "min": 0,
+    "remarcar": 0,
+    "tipo": {}
+   },
+   {
+    "sab": "2026-11-28",
+    "ag": 39,
+    "cli": 32,
+    "min": 1590,
+    "prof": 7,
+    "exc": 0.44301886792452827,
+    "remarcar": 17,
+    "cli_remarcar": 14,
+    "tipo": {
+     "semana": 16,
+     "nova": 6,
+     "so_sab": 10
+    }
+   },
+   {
+    "sab": "2026-12-05",
+    "ag": 20,
+    "cli": 17,
+    "min": 905,
+    "prof": 5,
+    "exc": 0.021436464088397722,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "nova": 4,
+     "semana": 11,
+     "so_sab": 2
+    }
+   },
+   {
+    "sab": "2026-12-12",
+    "ag": 19,
+    "cli": 17,
+    "min": 850,
+    "prof": 5,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 11,
+     "so_sab": 4,
+     "nova": 2
+    }
+   },
+   {
+    "sab": "2026-12-19",
+    "ag": 12,
+    "cli": 11,
+    "min": 660,
+    "prof": 4,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "semana": 8,
+     "so_sab": 1,
+     "nova": 2
+    }
+   },
+   {
+    "sab": "2026-12-26",
+    "ag": 19,
+    "cli": 17,
+    "min": 770,
+    "prof": 4,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "so_sab": 7,
+     "nova": 3,
+     "semana": 7
+    }
+   },
+   {
+    "sab": "2027-01-02",
+    "ag": 2,
+    "cli": 2,
+    "min": 140,
+    "prof": 2,
+    "exc": 0.0,
+    "remarcar": 0,
+    "cli_remarcar": 0,
+    "tipo": {
+     "so_sab": 1,
+     "nova": 1
+    }
+   }
+  ]
+ }
+}

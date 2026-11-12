@@ -140,6 +140,38 @@ Período analisado: os **13 sábados de 04/07 a 26/09/2026**, com dados do Belle
 ### 23/10/2026: pedido atual
 - "Voltando um pouco para o conteúdo sobre o rodízio aos sábados. Crie um Repositório no pedrovictorferreira089-create resumindo tudo que fizemos sobre o Sábado com metade da equipe, todas as alterações e como está no momento. Irei iniciar uma conversa em outro chat para dar continuidade para essa demanda."
 
+### 23/10 a 12/11/2026: custos reais e v3 do relatório do rodízio (novo chat)
+- **Pergunta:** "Os impostos e insumos reais eu já não havia lhe passado?"
+  - **Resposta:** não com valor real. O modelo usava insumos de 10% e impostos e taxas de 12%, ambos estimados.
+- **Enviado (link do Drive):** backups do GestãoClick de 18/09/2026 (admin, estoque e as 4 unidades).
+  - **Insumos medidos:** 4,5% do valor atendido (Petrópolis 4,6%, Lagoa Nova 4,3%, Capim Macio 4,0%, Norte 6,2%).
+  - A conta usa as transferências do estoque da DOIS A sem cápsulas e chá, que são revenda, mais as compras diretas de insumo, de ago/25 a jul/26.
+  - Os backups não têm o imposto mensal: a guia do Simples só aparece em out/25 e jan/26, além de um parcelamento antigo de R$ 4.140 por unidade.
+- **Informado pelo usuário:** "alíquota efetiva do Simples por CNPJ: considere 13% (ISS)". Mandou também:
+  - as tabelas de taxas da maquininha (POS e link);
+  - a planilha com as operações reais de ago-set/26 (5 CNPJs, dois em Lagoa Nova);
+  - a regra: "Nós só trabalhamos com até 12x sem juros".
+  - **Taxa efetiva medida:** 10,8% do vendido no cartão, porque mais de 80% do valor é parcelado em 7 a 12 vezes.
+  - **Peso no faturamento:** o cartão é cerca de 80% dos recebimentos, então a taxa fica em 8,7% do faturado. O Pix foi considerado sem taxa.
+- **Nova margem:** 66,7% (100 − 7 de comissão − 13 de imposto − 8,7 de cartão − 4,5 de insumos), de 65,7% no Norte a 67,3% em Capim Macio.
+  - Com margem menor, cada cliente perdida custa menos e o rodízio melhora.
+  - **Resultados:** 4 unidades +R$ 435 (de −R$ 1.504 a +R$ 1.205); Lagoa Nova + Norte +R$ 369; sem compensar as 4 h, −R$ 820; limite de perda de 22%.
+  - **Por unidade:** Petrópolis +R$ 5, Lagoa Nova +R$ 242, Capim Macio +R$ 61, Norte +R$ 127.
+- **Pedido (12/11):** "pode atualizar o relatório e o repositório. Também me mande todos materiais que criamos sobre (atualizados), para eu apresentar para meu chefe". O usuário informou que o rodízio **ainda não começou**.
+- **Entregue (12/11): v3 do relatório** (mesmo link), com:
+  - margem real por unidade;
+  - nova seção de premissas sobre os custos;
+  - agenda consultada no Belle em 12/11, com os sábados de 14/11 a 02/01 (21/11 é feriado em Natal);
+  - novo cronograma:
+    - turmas e acordo até 20/11;
+    - comunicar a equipe em 23/11;
+    - remarcações de 23/11 a 04/12;
+    - primeiro sábado em Lagoa Nova e no Norte em 05/12;
+    - avaliação em 29/12;
+    - Capim Macio e Petrópolis a partir de 09/01/2027.
+  - Na agenda nova, 77% das clientes marcadas já vêm em dia útil (eram 83%). O texto passou de "Quase todas essas clientes já vêm na semana" para "A maioria dessas clientes já vem na semana".
+  - Arquivos: PDF do relatório e a planilha `Custos_Reais_Margem_Drenesse.xlsx` (margem, maquininhas, insumos e o comparativo antes × agora).
+
 ---
 
 ## B) Decisões tomadas e premissas
@@ -448,7 +480,7 @@ Arquivos de apoio citados no histórico (scratchpad), que não são entregas ao 
 - A decisão do chefe está tomada: rodízio com 50% da capacidade nas 4 unidades aos sábados. Cada esteticista trabalha um sábado sim, outro não, e o salário não muda.
 - O objetivo declarado é motivar a equipe com a folga, não o ganho financeiro.
 - O relatório do rodízio está na v2 (https://claude.ai/artifact/AnhSK5Cs1yWKSUcPug5JBj), sem "dá para fazer" e sem menções a "ganho pequeno".
-- **Proposta de implantação:** Lagoa Nova e Norte Shopping a partir de 07/11, e depois Capim Macio e Petrópolis.
+- **Proposta de implantação:** Lagoa Nova e Norte Shopping a partir de 07/11, e depois Capim Macio e Petrópolis. **Atualizado em 12/11 (v3):** o rodízio ainda não tinha começado; a nova data é 05/12, com Capim Macio e Petrópolis a partir de 09/01/2027.
 - Em 23/10, o usuário pediu para documentar tudo num repositório e continuar o tema em outro chat.
 
 **Pendências e pontos em aberto registrados**
@@ -466,7 +498,7 @@ Arquivos de apoio citados no histórico (scratchpad), que não são entregas ao 
    - folhas de ponto de agosto e setembro;
    - ponto das profissionais do outro CNPJ;
    - recepção de Lagoa Nova;
-   - alíquota real de impostos e insumos para o sábado. O modelo do sábado manteve 10% de insumos e 12% de impostos.
+   - alíquota real de impostos e insumos para o sábado. **Recebidos em 12/11**: imposto de 13%, cartão de 8,7% e insumos de 4,5%. O relatório do rodízio passou a usar margem de 66,7%; o estudo de viabilidade antigo continua com 71%.
 9. **Ofertas da assistente sem resposta:**
    - montar a lista das 530 clientes de sábado para a pesquisa;
    - montar a lista das 94 clientes de maior ticket para a recepção remarcar uma a uma;

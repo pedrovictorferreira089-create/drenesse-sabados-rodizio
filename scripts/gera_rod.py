@@ -1,19 +1,27 @@
 """Relatório de viabilidade do rodízio de 50% aos sábados (proposta da diretoria): esteticistas em turmas alternadas,
-recepção e ASG onde dá, nas quatro unidades. Números de rodizio.py (rodizio.json) e do modelo dos sábados (viab_modelo.json)."""
+recepção e ASG onde dá, nas quatro unidades. Números de rodizio.py (rodizio.json), do modelo dos sábados (modelo_rodizio.json),
+da margem real por unidade (custos_reais.py) e da agenda dos próximos sábados (agenda_sabados.py). Tudo em ../dados."""
 import html
 import json
 import math
 import os
 
 S = os.path.dirname(os.path.abspath(__file__))
-ld = lambda n: json.load(open(os.path.join(S, n), encoding="utf-8"))
-RZ, M, V = ld("rodizio.json"), ld("viab_modelo.json"), ld("viab.json")
+DADOS = os.path.join(S, "..", "dados")
+ld = lambda n: json.load(open(os.path.join(DADOS, n), encoding="utf-8"))
+RZ, M, V, CR, AG = ld("rodizio.json"), ld("modelo_rodizio.json"), ld("viab.json"), ld("custos_reais.json"), ld("agenda_sabados.json")
 MU, P = M["unidades"], M["premissas"]
 UN = ["Petrópolis", "Lagoa Nova", "Capim Macio", "Norte Shopping"]
 PE_, LN_, CM_, NOR = UN
 FASE1 = [LN_, NOR]
 SCS = ("otimista", "central", "pessimista")
-F, MARG = P["F"], P["MARG"]
+F = P["F"]
+# margem por atendimento: real por unidade (comissão, imposto, cartão e insumos); o rodizio.json foi calculado com MARG_BASE
+MG = {u: CR[u]["margem"] for u in UN}
+MG_TOT = CR["TOTAL"]["margem"]
+CRT = sum(CR[u]["cartao"] * CR[u]["fat_mes"] for u in UN) / sum(CR[u]["fat_mes"] for u in UN)
+for u in UN:
+    RZ[u]["futuro"] = AG["unidades"][u]
 esc = html.escape
 
 
@@ -50,14 +58,14 @@ def dm(iso):
 C = {}
 for u in UN:
     r, m = RZ[u], MU[u]
+    MARG, k = MG[u], MG[u] / P["MARG_BASE"]
     c = dict(ea=round(r["eco_ap"]))
     for s in SCS:
         x = r["cen"][s]["com"]
-        ee, pe, rp = round(x["eco"]), round(x["perda"]), round(x["repos"])
+        ee, pe, rp = round(x["eco"]), round(x["perda"] * k), round(x["repos"] * k)
         c[s] = dict(ee=ee, pe=pe, rp=rp, res=ee + c["ea"] - pe + rp, folga=ee + c["ea"] - pe, perdidos=x["perdidos"])
     # resultado do sábado hoje, como no estudo anterior
-    custo = sum(round(m[k]) for k in ("pessoal_prof", "pessoal_apoio", "he", "vt", "op_ea", "op_lf"))
-    c["res_mes"] = round((round(V["resumo"][u]["fat_sab_media"] * MARG) - custo) * F)
+    c["res_mes"] = round((round(V["resumo"][u]["fat_sab_media"] * MARG) - m["custo_sab"]) * F)
     # perda das remarcadas que zera o resultado (cenário central de reposição)
     r_c = P["REPOE"]["central"] if P["PONTAS"][u] else 0.0
     c["empate"] = (c["central"]["ee"] + c["ea"]) / (r["desl_mes"] * MARG * (r["tk_m"] - r_c * m["tk_util"])) * 100
@@ -77,8 +85,8 @@ desl_sab, desl_mes = sum(RZ[u]["desl_at"] for u in UN), sum(RZ[u]["desl_mes"] fo
 fat_desl = sum(RZ[u]["fat_desl_mes"] for u in UN)
 ap_hoje = sum(sum(RZ[u]["ap_hoje"].values()) for u in UN)
 ap_dep = sum(sum(RZ[u]["ap_novo"].values()) for u in UN)
-# agenda já marcada (consulta de 08/10): clientes que já vêm na semana e agendamentos que passam da metade a partir de 07/11
-INICIO = "2026-11-07"
+# agenda já marcada (agenda_sabados.json): clientes que já vêm na semana e agendamentos que passam da metade a partir de 07/11
+INICIO = "2026-12-05"
 sem = {u: sum(x["tipo"].get("semana", 0) for x in RZ[u]["futuro"]) for u in UN}
 cli = {u: sum(sum(x["tipo"].values()) for x in RZ[u]["futuro"]) for u in UN}
 sem_pct = {u: sem[u] / cli[u] * 100 for u in UN}
@@ -196,7 +204,7 @@ for u in UN:
     cel = []
     for s in SABS:
         x = porsab.get(s)
-        cel.append("–" if not x else (f'{x["ag"]}<span class="rng">{x["remarcar"]} passam</span>' if x["remarcar"] else f'{x["ag"]}<span class="rng">cabem</span>'))
+        cel.append("–" if not x or not x["ag"] else (f'{x["ag"]}<span class="rng">{x["remarcar"]} passam</span>' if x["remarcar"] else f'{x["ag"]}<span class="rng">cabem</span>'))
     linhas_ag.append([f"<b>{u}</b>"] + cel)
 
 r_pe, r_ln, r_cm, r_no = (RZ[u] for u in UN)
@@ -227,9 +235,9 @@ w(f"""<title>Sábado com Metade da Equipe</title>
 </style>
 <main class="wrap">
 <header class="top">
-  <p class="eyebrow">Drenesse · outubro de 2026</p>
+  <p class="eyebrow">Drenesse · novembro de 2026</p>
   <h1>Sábado com metade da equipe</h1>
-  <p class="sub">Estudo de viabilidade da proposta de rodízio: cada esteticista trabalha um sábado sim, outro não, nas quatro unidades. Base: os 13 sábados de 04/07 a 26/09/2026 e a agenda já marcada até 28/11. Resultados por mês, em relação a manter o sábado como hoje.</p>
+  <p class="sub">Estudo de viabilidade da proposta de rodízio: cada esteticista trabalha um sábado sim, outro não, nas quatro unidades. Base: os 13 sábados de 04/07 a 26/09/2026 e a agenda já marcada até {dm(SABS[-1])}. Margem com os custos reais de comissão, imposto, cartão e insumos. Resultados por mês, em relação a manter o sábado como hoje.</p>
 </header>
 
 <section class="decisao" aria-labelledby="h-decisao">
@@ -251,7 +259,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
     <ol>
       <li><strong>O salário não muda.</strong> As 4 horas do sábado de quem folga passam para a semana. Economizam-se o vale-transporte e a hora extra: {brl(EE)} por mês das esteticistas e {brl(EA)} da recepção e da limpeza.</li>
       <li><strong>Metade do sábado muda de dia.</strong> Com metade das esteticistas, cerca de {num(desl_sab)} atendimentos por sábado vão para a semana ({num(desl_mes)} por mês, {mil(fat_desl)} de faturado).</li>
-      <li><strong>Quase todas essas clientes já vêm na semana.</strong> Das clientes marcadas para os próximos oito sábados, {pct(sem_tot)} foram atendidas em dia útil desde junho. Se {pct(TX["central"]["mista"] * 100)} das remarcadas deixarem de vir, perdem-se {brl(PERDA)} de margem por mês. Voltam {brl(REPOS)}, porque as horas levadas para a semana atendem clientes nas pontas, onde hoje falta esteticista.</li>
+      <li><strong>A maioria dessas clientes já vem na semana.</strong> Das clientes marcadas para os próximos oito sábados, {pct(sem_tot)} foram atendidas em dia útil desde junho. Se {pct(TX["central"]["mista"] * 100)} das remarcadas deixarem de vir, perdem-se {brl(PERDA)} de margem por mês. Voltam {brl(REPOS)}, porque as horas levadas para a semana atendem clientes nas pontas, onde hoje falta esteticista.</li>
       <li><strong>Petrópolis e Capim Macio são as mais apertadas.</strong> O sábado delas está quase lotado e o ticket é alto: cada cliente perdida pesa mais. Lagoa Nova e Norte Shopping têm folga e dão {pct(part1)} do ganho com {pct(risco1)} do risco. Por isso começar por elas e medir.</li>
     </ol>
   </div>
@@ -261,7 +269,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
   <div class="tile"><span class="lab">Esteticistas por sábado</span><span class="val">{seta(n_hoje, n_dep)}</span><span class="det">média das quatro unidades</span></div>
   <div class="tile"><span class="lab">Atendimentos por sábado</span><span class="val">{seta(at_hoje, at_dep, 0)}</span><span class="det">cerca de {num(desl_sab)} passam para a semana</span></div>
   <div class="tile"><span class="lab">Recepção e ASG por sábado</span><span class="val">{ap_hoje} → {ap_dep}</span><span class="det">Petrópolis e Lagoa Nova passam a alternar</span></div>
-  <div class="tile"><span class="lab">Agendamentos a remarcar</span><span class="val">{rem_tot}</span><span class="det">já marcados de {dm(INICIO)} a 28/11 que passam da metade ({remarcar[LN_]} em Lagoa Nova, {remarcar[CM_]} em Capim Macio)</span></div>
+  <div class="tile"><span class="lab">Agendamentos a remarcar</span><span class="val">{rem_tot}</span><span class="det">já marcados de {dm(INICIO)} a {dm(SABS[-1])} que passam da metade ({remarcar[LN_]} em Lagoa Nova, {remarcar[CM_]} em Capim Macio)</span></div>
 </section>
 
 <section class="sec" id="resultado" aria-labelledby="h-res">
@@ -292,7 +300,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
     <li><strong>Petrópolis e Lagoa Nova</strong>: as recepcionistas, e as ASG de Lagoa Nova, também passam a vir um sábado sim, outro não. Cada uma fica com o mesmo volume de hoje ou menos.</li>
     <li><strong>Capim Macio</strong>: já tem só uma recepcionista e uma ASG no sábado. Não dá para cortar, mas o volume delas cai pela metade.</li>
     <li><strong>Norte Shopping</strong>: as duas recepcionistas continuam, porque a loja abre das 10h às 22h e uma só não cobre o dia. A ASG trabalha 4 horas e também continua.</li>
-    <li><strong>Remarcação</strong>: fica com a recepção, nos dias úteis. Com o rodízio nas quatro unidades a partir de {dm(INICIO)}, são {rem_tot} agendamentos já marcados que passam da metade: menos de 5 ligações por dia até 30/10, somando as unidades. Na etapa 1, só os {remarcar[LN_]} de Lagoa Nova.</li>
+    <li><strong>Remarcação</strong>: fica com a recepção, nos dias úteis. Com o rodízio nas quatro unidades a partir de {dm(INICIO)}, são {rem_tot} agendamentos já marcados que passam da metade: menos de {math.ceil(rem_tot / 10)} ligações por dia de 23/11 a 04/12, somando as unidades. Na etapa 1, só os {remarcar[LN_]} de Lagoa Nova.</li>
   </ul>
   <p class="note">A economia é o vale-transporte e a parte da hora extra de quem deixa de vir. O salário não muda: as horas do sábado vão para a semana, como as das esteticistas. Recepção de Lagoa Nova estimada: ela não aparece no arquivo de ponto.</p>
 </section>
@@ -307,7 +315,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
 <section class="sec" id="conta" aria-labelledby="h-conta">
   <div class="sec-h"><h2 id="h-conta">A conta, por mês</h2></div>
   {tabela(["Unidade", "Economia com esteticistas", "Economia com recepção e ASG", "Margem das clientes que não voltam", "Horários da semana preenchidos", "Resultado", "Limite de perda"], linhas_conta, cls="small conta", total=tot_conta)}
-  <p class="note">Cenário central. Economia: vale-transporte e hora extra de quem folga. Margem perdida: {pct(TX["central"]["mista"] * 100)} das clientes remarcadas deixam de vir, vezes o ticket delas e a margem de {pct(MARG * 100)}. Horários preenchidos: {pct(RP["central"] * 100)} dos horários que essas clientes deixam livres na semana vão para clientes das pontas (no Norte Shopping, nenhum, porque a semana de lá já tem horário sobrando).</p>
+  <p class="note">Cenário central. Economia: vale-transporte e hora extra de quem folga. Margem perdida: {pct(TX["central"]["mista"] * 100)} das clientes remarcadas deixam de vir, vezes o ticket delas e a margem real da unidade (de {pct(min(MG.values()) * 100, 1)} a {pct(max(MG.values()) * 100, 1)}). Horários preenchidos: {pct(RP["central"] * 100)} dos horários que essas clientes deixam livres na semana vão para clientes das pontas (no Norte Shopping, nenhum, porque a semana de lá já tem horário sobrando).</p>
   <h3>E se as premissas estiverem erradas?</h3>
   {tabela(["Caso (por mês)", "Quatro unidades", "Lagoa Nova e Norte"], linhas_sens, cls="small sens")}
 </section>
@@ -324,22 +332,27 @@ w(f"""<title>Sábado com Metade da Equipe</title>
   </ol>
   <h3>Cronograma</h3>
   {tabela(["Quando", "O quê"], [
-      ["Até 16/10 (sex)", "Turmas A e B das quatro unidades e acordo de compensação com a contabilidade"],
-      ["19/10 (seg)", f"Comunicar a equipe. Em Lagoa Nova e no Norte Shopping, abrir no Belle só a agenda da turma nos sábados a partir de {dm(INICIO)}"],
-      ["19/10 a 30/10", f"Recepção remarca os agendamentos que passam da metade ({remarcar[LN_]} em Lagoa Nova; no Norte Shopping, todos cabem)"],
+      ["Até 20/11 (sex)", "Turmas A e B das quatro unidades e acordo de compensação com a contabilidade"],
+      ["23/11 (seg)", f"Comunicar a equipe. Em Lagoa Nova e no Norte Shopping, abrir no Belle só a agenda da turma nos sábados a partir de {dm(INICIO)}"],
+      ["23/11 a 04/12", f"Recepção remarca os agendamentos que passam da metade ({remarcar[LN_]} em Lagoa Nova; no Norte Shopping, todos cabem)"],
       [f"{dm(INICIO)} (sáb)", "Primeiro sábado do rodízio em Lagoa Nova e Norte Shopping"],
       ["Toda segunda", "Relatório das remarcações por unidade"],
-      ["01/12 (ter)", f"Avaliar os quatro primeiros sábados. Se a perda ficar abaixo de {pct(EMPATE)}, levar o rodízio para Capim Macio e Petrópolis a partir de 12/12"],
+      ["29/12 (ter)", f"Avaliar os quatro primeiros sábados (05/12 a 26/12). Se a perda ficar abaixo de {pct(EMPATE)}, levar o rodízio para Capim Macio e Petrópolis a partir de 09/01/2027"],
   ], cls="small crono")}
 </section>
 
 <section class="sec" id="premissas" aria-labelledby="h-prem">
   <div class="sec-h"><h2 id="h-prem">Premissas</h2></div>
   <ul class="lst prose">
-    <li><b>Base</b>: a mesma do estudo dos sábados (Belle, contas pagas, RH e folha de ponto). Margem de {pct(MARG * 100)} sobre o faturado.</li>
+    <li><b>Base</b>: a mesma do estudo dos sábados (Belle, contas pagas, RH e folha de ponto).</li>
+    <li><b>Margem real de {pct(MG_TOT * 100, 1)} sobre o faturado</b> (de {pct(MG[NOR] * 100, 1)} no Norte Shopping a {pct(MG[CM_] * 100, 1)} em Capim Macio). Do valor de cada atendimento saem:
+      comissão de {pct(CR[PE_]["comissao"] * 100)}; imposto de {pct(CR[PE_]["imposto"] * 100)} (Simples);
+      taxa de cartão de {pct(CRT * 100, 1)}, porque cerca de 8 em cada 10 reais entram no cartão, quase tudo parcelado em 7 a 12 vezes, e a taxa efetiva das maquininhas foi de {pct(CR["TOTAL"]["taxa_maquininha"] * 100, 1)} em agosto e setembro;
+      e insumos de {pct(CR["TOTAL"]["insumos"] * 100, 1)}, medidos nas transferências do estoque e nas compras de insumo dos últimos 12 meses, sem os produtos de revenda.
+      A versão anterior usava 71%, com insumos de 10% e impostos e taxas de 12% estimados.</li>
     <li><b>Atendimentos que mudam de dia</b>: os que não cabem nos minutos de metade das esteticistas, pela agenda média do sábado.</li>
     <li><b>Clientes que deixam de vir</b>: {pct(TX["otimista"]["mista"] * 100)}, {pct(TX["central"]["mista"] * 100)} e {pct(TX["pessimista"]["mista"] * 100)} das remarcadas (otimista, central e pessimista), a mesma taxa usada para as clientes que também vêm na semana.</li>
-    <li><b>Agenda dos próximos sábados</b>: consultada no Belle em 08/10. Cliente "que já vem na semana" é a que teve atendimento em dia útil desde 01/06.</li>
+    <li><b>Agenda dos próximos sábados</b>: consultada no Belle em {dm(AG["consulta"])}. Cliente "que já vem na semana" é a que teve atendimento em dia útil desde 01/06.</li>
     <li><b>Mudança em relação ao estudo anterior</b>: lá o rodízio aparecia com {sbrl(ROD_ANT)} por mês. Agora as clientes novas ficam garantidas no sábado, então mais clientes antigas vão para a semana, e entra a economia da recepção e da limpeza.</li>
   </ul>
 </section>
@@ -348,7 +361,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
   <div class="sec-h"><h2 id="h-anx">Anexos</h2><p class="note">Clique para abrir.</p></div>
   <details><summary>A · Agenda já marcada nos próximos sábados</summary>
     {tabela(cab_ag, linhas_ag, cls="small ag")}
-    <p class="note">Agendamentos marcados em 08/10 e quantos passam da metade dos minutos de hoje. A agenda dos sábados mais distantes ainda vai encher. Em 21/11 Capim Macio não tem agendamentos.</p>
+    <p class="note">Agendamentos marcados ou confirmados em {dm(AG["consulta"])} e quantos passam da metade dos minutos de hoje. A agenda dos sábados mais distantes ainda vai encher. 21/11 é feriado em Natal: Capim Macio e Norte Shopping não têm agendamentos.</p>
   </details>
   <details><summary>B · O que diz a lei</summary>
     <ul class="lst">
@@ -366,7 +379,7 @@ w(f"""<title>Sábado com Metade da Equipe</title>
 </script>
 """)
 out = "".join(H)
-open(os.path.join(S, "rodizio_sabados.html"), "w", encoding="utf-8").write(out)
+open(os.path.join(S, "..", "relatorios", "rodizio_sabados.html"), "w", encoding="utf-8").write(out)
 print("ok", len(out), "bytes")
 print("RES", RES, "R1", R1, "folga", FOLGA, FOLGA1, "EA", EA, "EE", EE, "perda", PERDA, "repos", REPOS, "empate", round(EMPATE, 1))
 print("empate u", {u: round(C[u]["empate"], 1) for u in UN}, "res_mes", {u: C[u]["res_mes"] for u in UN}, res_hoje)

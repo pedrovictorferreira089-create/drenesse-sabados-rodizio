@@ -1,0 +1,63 @@
+{
+ "Petrópolis": {
+  "insumos": 0.046055994907773276,
+  "insumos_mes": 4096.740312799847,
+  "fat_mes": 88951.29333333333,
+  "revenda_transf": 0.39220156089429103,
+  "taxa_maquininha": 0.10998914981345169,
+  "vendido_cartao": 183858.59000000003,
+  "taxas_cartao": 20222.449999999993,
+  "part_cartao": 0.8200362628528547,
+  "cartao": 0.09019509136738568,
+  "comissao": 0.07,
+  "imposto": 0.13,
+  "margem": 0.663748913724841
+ },
+ "Lagoa Nova": {
+  "insumos": 0.0430639473424812,
+  "insumos_mes": 5538.254881640311,
+  "fat_mes": 128605.37,
+  "revenda_transf": 0.19726614740945186,
+  "taxa_maquininha": 0.10724093651978447,
+  "vendido_cartao": 436144.5500000002,
+  "taxas_cartao": 46772.54999999999,
+  "part_cartao": 0.8271621769823362,
+  "cartao": 0.08870564651332945,
+  "comissao": 0.07,
+  "imposto": 0.13,
+  "margem": 0.6682304061441893
+ },
+ "Capim Macio": {
+  "insumos": 0.040171250277305205,
+  "insumos_mes": 5223.952406644676,
+  "fat_mes": 130042.06666666667,
+  "revenda_transf": 0.18879736105229317,
+  "taxa_maquininha": 0.11027755021433586,
+  "vendido_cartao": 350097.7300000001,
+  "taxas_cartao": 38607.920000000006,
+  "part_cartao": 0.7834641349312247,
+  "cartao": 0.08639850548100933,
+  "comissao": 0.07,
+  "imposto": 0.13,
+  "margem": 0.6734302442416854
+ },
+ "Norte Shopping": {
+  "insumos": 0.06207005646569941,
+  "insumos_mes": 3458.158298118308,
+  "fat_mes": 55713.79333333334,
+  "revenda_transf": 0.14929569949054386,
+  "taxa_maquininha": 0.10495585545601165,
+  "vendido_cartao": 105806.95999999998,
+  "taxas_cartao": 11105.060000000003,
+  "part_cartao": 0.7722743326257678,
+  "cartao": 0.08105471322745794,
+  "comissao": 0.07,
+  "imposto": 0.13,
+  "margem": 0.6568752303068426
+ },
+ "TOTAL": {
+  "insumos": 0.04541665542099782,
+  "taxa_maquininha": 0.10847395729056081,
+  "margem": 0.6673500050815965
+ }
+}
